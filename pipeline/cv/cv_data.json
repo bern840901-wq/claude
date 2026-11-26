@@ -140,6 +140,14 @@
   [
    2026,
    "esc",
+   "business",
+   "臺灣北名實業 × 韓國艾威鐵克公司 仁川工廠參訪 — BEIMING ONE 試驗影片拍攝暨試驗設備・消防配管系統討論 現場口譯",
+   "대만 베이밍 실업 × 한국 에버테크코퍼레이션 인천 공장 방문 — BEIMING ONE 시험 영상 촬영 및 시험 장비·소방 배관 시스템 논의 현장 통역",
+   "Beiming Industry (Taiwan) × Evertech Corporation (Korea) — Incheon plant visit: filming of BEIMING ONE test videos & talks on test equipment and fire-protection piping systems — on-site interpreting"
+  ],
+  [
+   2026,
+   "esc",
    "government",
    "法務部矯正署副署長率團 訪首爾南部看守所 — 115年韓國矯正機關科技設備輔助戒護管理暨受刑人階段處遇與差別化戒護風險管理制度考察團 隨行口譯",
    "대만 법무부 교정서 부서장(副署長·차장급) 인솔 서울남부구치소 방문 — 2026년 한국 교정기관 전자장비 활용 계호 관리 및 수형자 단계별 처우·차별화 계호 위험관리 제도 방한 시찰단 수행 통역",
@@ -431,7 +439,7 @@
    "business",
    "臺灣北名實業 × 韓國艾威鐵克 工廠驗貨暨技術商務談判",
    "대만 베이밍 실업 × 한국 에버테크 공장 검수 및 기술·비즈니스 협상",
-   "Beiming Industry (Taiwan) × Korea Evertech — Factory Inspection & Technical-Commercial Negotiation"
+   "Beiming Industry (Taiwan) × Evertech (Korea) — Factory Inspection & Technical-Commercial Negotiation"
   ],
   [
    2026,
@@ -1887,6 +1895,7 @@
   "url": "https://orcid.org/0009-0000-8718-3388"
  },
  "TLES": [
+  "Beiming Industry (Taiwán) × Evertech Corporation (Corea) — visita a la planta de Incheon: grabación en video de ensayos de BEIMING ONE y conversaciones sobre equipos de ensayo y sistemas de tuberías contra incendios — interpretación in situ",
   "Agencia de Instituciones Penitenciarias del Ministerio de Justicia (Taiwán) — delegación encabezada por el subdirector general en el Centro de Detención de Seúl Nambu: misión de estudio 2026 sobre la gestión de custodia asistida por tecnología, el tratamiento por etapas de los reclusos y la gestión diferenciada del riesgo en custodia en los centros penitenciarios coreanos — interpretación de acompañamiento",
   "Ministerio de Educación (Taiwán) — delegación de estudio a Corea sobre educación con IA y aprendizaje digital (6 días, Seúl y Daegu)",
   "Sede de YBM (Corea) — presentación del libro de texto digital con IA (AIDT) y de EduPath, con turno de preguntas · delegación del Ministerio de Educación (Taiwán) sobre educación con IA y aprendizaje digital",

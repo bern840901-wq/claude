@@ -34,12 +34,25 @@ var large = new WeakMap();  // element -> font-size >= 22px (display text)
 var mid = new WeakMap();    // element -> font-size >= 16px (checked for overflow after layout)
 var HG = /[\\uac00-\\ud7a3]/;
 var HANC = /[\\u3400-\\u9fff\\uf900-\\ufaff]/, WORDC = /[0-9A-Za-z\\u00c0-\\u024f\\u3400-\\u9fff\\uf900-\\ufaff\\uac00-\\ud7a3\\-'’.]/;
-// level 0: every rule. level 1 (the text did not fit its box): only words stay whole
-// (Chinese words, Korean words, hyphenated names) — brackets, separators and tied
-// spaces may break. level 2: the raw text.
+// level 0: every rule. level 1 (the text did not fit its box): words and short
+// multi-word names stay whole (BEIMING ONE, Beiming Industry, Google for Education) —
+// brackets, separators and other tied spaces may break. level 2: only words stay whole
+// (Chinese words, Korean words, hyphenated names). level 3: the raw text.
+var NAME_MAX = 24;
+function nameSpaces(s) {
+  var S = new Set(), i, j, m;
+  for (var k = 0; k < names.length; k++) {
+    var t = names[k]; if (t.length > NAME_MAX || t.indexOf(' ') < 0) continue;
+    i = s.indexOf(t); while (i >= 0) { for (j = i; j < i + t.length; j++) if (s[j] === ' ') S.add(j); i = s.indexOf(t, i + 1); }
+  }
+  var re = /\\b[A-Z][A-Z0-9&.'’]+(?: [A-Z][A-Z0-9&.'’]*){1,2}\\b/g;
+  while ((m = re.exec(s))) if (m[0].length <= NAME_MAX && !/[a-z]/.test(m[0])) for (j = m.index; j < m.index + m[0].length; j++) if (s[j] === ' ') S.add(j);
+  return S;
+}
 function apply(raw, koPage, large, level) {
   level = level || 0;
-  if (level >= 2) return raw;
+  if (level >= 3) return raw;
+  var keepSp = level === 1 ? nameSpaces(raw) : null;
   // the pages' CSS (text-wrap:pretty) already avoids a lone last word in Latin text;
   // large display text gets no last-word ties at all (a tied pair may not fit)
   var code = lbInfo(raw, { latinTail: false, tail: !large });
@@ -53,7 +66,7 @@ function apply(raw, koPage, large, level) {
       else if ('・·/'.indexOf(a) >= 0) out += '\\u200b';         // keep-all gives no break after an unspaced ・ · /
       else if (a === '&' && (HG.test(c) || HANC.test(c))) out += '\\u200b';   // …콘텐츠&필름마켓: a long Korean name may break after its &
     }
-    if (c === ' ' && level === 0 && n.has(i + 1)) out += NBSP; else out += c;
+    if (c === ' ' && (level === 0 ? n.has(i + 1) : keepSp !== null && keepSp.has(i))) out += NBSP; else out += c;
   }
   return out;
 }
@@ -128,7 +141,7 @@ function runChecks() {
     var bw = (function () { var bl = blockOf(t.parentElement); return bl ? Math.round(bl.getBoundingClientRect().width * 10) : 0; })();
     var settled = lastW.get(t) === bw; lastW.set(t, bw);
     if (moving(t) || !settled) { var n = (tries.get(t) || 0) + 1; tries.set(t, n); if (n < 25) later.push(t); continue; }
-    var L = lvl.get(t) || 0; if (L >= 2 || (!sticksOut(t) && !forcedBreak(t))) continue;
+    var L = lvl.get(t) || 0; if (L >= 3 || (!sticksOut(t) && !forcedBreak(t))) continue;
     L++; lvl.set(t, L);
     var p = t.parentNode, next = apply(rawOf.get(t) || t.nodeValue.replace(INVIS, ''), koPage, large.get(p), L);
     done.set(t, next); if (next !== t.nodeValue) t.nodeValue = next;

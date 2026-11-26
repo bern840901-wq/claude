@@ -34,6 +34,7 @@
 - 文化內容策進院：繁中「文化內容策進院（TAICCA）」或「文策院 TAICCA」，括號全形；韓文一律「대만콘텐츠진흥원(TAICCA)」（機關名在前、縮寫在括號，不寫「TAICCA(대만콘텐츠진흥원)」）。台灣之夜（影展酒會）韓文「대만 나이트(Taiwan Night)」，全站韓文一律用「대만」。
 - 經濟部國際貿易署（2026-11-12 定案）：繁中「經濟部國際貿易署（TITA）」；韓「대만 경제부 국제무역서(TITA)」；英「International Trade Administration (TITA), Ministry of Economic Affairs (Taiwan)」；西「Administración de Comercio Internacional (TITA), Ministerio de Asuntos Económicos (Taiwán)」。縮寫照活動識別證用 TITA（維基百科等寫 ITA）。英西文一定寫出 Ministry of Economic Affairs／Ministerio de Asuntos Económicos，看得出是經濟部的機關。
 - 外貿協會：繁中「外貿協會（TAITRA）」，首爾辦事處「首爾臺灣貿易中心」；韓「대만무역센터(TAITRA)」；英西「TAITRA」，CV 曾服務對象寫全稱 Taiwan External Trade Development Council／Consejo de Desarrollo del Comercio Exterior de Taiwán。
+- 北名實業 × 艾威鐵克（2026-11-26 定案）：時間軸列用使用者的全稱「臺灣北名實業 × 韓國艾威鐵克公司」／「대만 베이밍 실업 × 한국 에버테크코퍼레이션」／Beiming Industry (Taiwan) × Evertech Corporation (Korea)／Beiming Industry (Taiwán) × Evertech Corporation (Corea)；跨兩次的精選卡用短稱 艾威鐵克／에버테크／Evertech。兩次都在艾威鐵克仁川工廠。不公開：費用、工廠地址、聯絡人與代表理事姓名、雙方未統一的插入基準線數值。
 - 釜山國際影展與市場展：釜山國際影展（BIFF）/ 亞洲內容暨電影市場展（ACFM）；부산국제영화제(BIFF) / 아시아콘텐츠&필름마켓(ACFM)；Busan International Film Festival (BIFF) / Asian Contents & Film Market (ACFM)；Festival Internacional de Cine de Busan (BIFF) / Mercado Asiático de Contenidos y Cine (ACFM)。ACFM 全名是「釜山亞洲內容暨電影市場展」，跟在「釜山國際影展」後面時省略第二個「釜山」。
 - 西文職稱照當事人性別（vicealcaldesa、viceministra、presidenta）；新案若不確定長官性別，先問使用者。
 
@@ -62,6 +63,7 @@
 - 有官方出國報告的案子一律放進精選卡片，並附出處（`ref`：網址＋四語說明，格式「機關《報告名》（年）· 來源網站」）。CV 曾服務對象裡的案子也都要有卡片。
 - 排序依層級：中央部會（次長級）→ 中央部會所屬機關 → 地方政府 → 國營事業 → 企業 → 學術合作 → 媒體・影視；同一層先看長官位階，再看日期（新到舊）。例外：同一位長官的卡片排在一起（2026-11 起：TAICCA 董事長卡之後緊接 2019 臺南卡）。順序寫在 `home/index.html` 的 `forder`。
 - 同一位長官、同一場合跨年度：合成一張卡（標題＝對象 — 年份・年份 場合 口譯形式；日期欄寫「2025–2026」，不寫月份，以免手機上把標題擠窄）；時間軸仍每年一列。同一趟行程在時間軸只寫一列（其中的商務會議、MOU 等不同口譯形式可另列）。
+- 同一客戶、同一地點、同一年再訪：合成一張「兩度」卡（中「兩度參訪／兩度訪廠」、韓「2회 방문」、英西「two visits／dos visitas」；日期欄寫「2026 / 03・11」；側記依時間先後寫兩次，各自說清楚我做的是口譯），時間軸每次各一列。例：Google Korea（w29）、北名實業 × 艾威鐵克（w20）。
 - 卡片側記只寫報告或使用者提供的事實；同一位長官的卡片在側記最後各加一句互相連結。
 - 作品區副標不寫年份範圍（每張卡片已有日期）。
 
@@ -106,6 +108,6 @@ CV 網頁與四語 PDF 的換行由 `linebreak.mjs` 統一決定，資料文字�
 - PDF 由 LibreOffice 產生：文字一律不加東亞語言標記（加了 ko-KR／zh-TW 反而會讓不斷行字元失效）；韓文靠「每兩個韓文音節之間放 WORD JOINER」保持整詞（`build-cv-docx.py` 的 `keep_korean_words`）。
 - 建置時若印出「Chinese not in zh_terms.json」，表示有中文沒被詞表涵蓋，照提示把詞加進 `zh_terms.json` 再重建。
 - 首頁（/home/）與電影頁（/）用同一套規則：`node build-lb-runtime.mjs` 由 `linebreak.mjs`＋兩個詞表產生網站根目錄的 `/lb.js`，頁面載入後把每段文字就地加上看不見的不斷行字元（WORD JOINER／不斷行空格／分隔號後的零寬斷點），可見文字不變；換語言、開卡片時自動重做。網頁上英西文的「最後一字不單獨成行」交給 CSS（text-wrap:pretty），大字標題（≥22px）不做最後一字綁定，以免放不下。
-- 放不下時自動放寬（2026-11-12）：綁在一起的詞組有可能比所在的框還寬（例如手機上點開卡片的大標題「桃園國際機場股份有限公司（TIAC）」），會被切掉。`lb.js` 在排版後檢查 16px 以上的文字，超出框的就改用較鬆的規則：先只保留中文與韓文整詞，仍放不下就還原成原文，讓瀏覽器自行換行；視窗大小改變或網頁字型載入後會重新檢查。檢查方式：開啟每張精選卡片，四語 × 手機／電腦，確認沒有文字超出右邊（韓文頁因 keep-all 可能有括號貼到留白的情況，不算被切掉）。
+- 放不下時自動放寬（2026-11-12）：綁在一起的詞組有可能比所在的框還寬（例如手機上點開卡片的大標題「桃園國際機場股份有限公司（TIAC）」），會被切掉。`lb.js` 在排版後檢查 16px 以上的文字，超出框的就改用較鬆的規則：先拿掉括號與分隔號的綁定、但保留 24 字元以內的多字專有名詞（不斷行清單裡的名稱與全大寫名稱，如 BEIMING ONE、Beiming Industry；2026-11-26 新增這一層，以免大標題裡的產品名被拆開），再不行就只保留中文與韓文整詞，仍放不下就還原成原文，讓瀏覽器自行換行；視窗大小改變或網頁字型載入後會重新檢查。檢查方式：開啟每張精選卡片，四語 × 手機／電腦，確認沒有文字超出右邊（韓文頁因 keep-all 可能有括號貼到留白的情況，不算被切掉）。
 - 改了詞表或規則後要重跑：`node build-cv.mjs`、`node build-lb-runtime.mjs`、`build-cv-docx.py`（再轉 PDF），三頁才會一致。
 - 流程：照 §5 跑 `node build-cv.mjs`（會自動算換行提示）→ `build-cv-docx.py` → PDF；首頁或電影頁有新文字時再跑 `node build-lb-runtime.mjs`。
