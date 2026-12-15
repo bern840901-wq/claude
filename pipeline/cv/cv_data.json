@@ -1741,15 +1741,16 @@
   {
    "y": 2026,
    "lang": "es",
+   "kci": false,
    "ko": "『중남미연구』에 나타난 생태적 전환의 두 물결: BERTopic을 활용한 주제 분석(2005~2026)",
    "en": "Two Waves of the Ecological Turn in Latin American and Caribbean Studies (중남미연구): A BERTopic Analysis, 2005–2026",
    "zh": "《中南美研究》（중남미연구）中生態轉向的兩波浪潮 — 運用 BERTopic 的主題分析（2005–2026）",
    "es": "Dos oleadas del giro ecológico en Latin American and Caribbean Studies (중남미연구): un análisis temático con BERTopic, 2005–2026",
    "src": {
-    "zh": "중남미연구 45(2) · KCI 등재",
-    "ko": "중남미연구 45(2) · KCI 등재",
-    "en": "Latin American and Caribbean Studies 45(2) · KCI-indexed",
-    "es": "Latin American and Caribbean Studies 45(2) · KCI"
+    "zh": "중남미연구 45(2)",
+    "ko": "중남미연구 45(2)",
+    "en": "Latin American and Caribbean Studies 45(2)",
+    "es": "Latin American and Caribbean Studies 45(2)"
    },
    "role": {
     "zh": "單獨作者",

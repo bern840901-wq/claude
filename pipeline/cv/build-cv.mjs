@@ -72,7 +72,7 @@ for (const l of LANGS) {
     dl: { label: { zh: '下載履歷 PDF ↓', ko: '이력서 PDF 다운로드 ↓', en: 'Download CV (PDF) ↓', es: 'Descargar CV (PDF) ↓' }[l],
           file: 'pdf/yu-hungpin-cv-' + l + '.pdf',
           name: { zh: '游宏斌_CV_精選版.pdf', ko: '游宏斌_CV_KO.pdf', en: '游宏斌_CV_EN.pdf', es: '游宏斌_CV_ES.pdf' }[l] },
-    pubs: (D.PUBS || []).map(x => ({ y: x.y, cko: x.cko, cen: x.cen, doi: x.doi, doiUrl: x.doiUrl, tr: (() => { const ol = x.lang || 'ko'; if (l === ol) return null; if (ol === 'ko') return (l === 'zh' || l === 'es') ? x[l] : null; return x[l] || null; })(), kci: l === 'zh' || l === 'ko' ? 'KCI 등재' : 'KCI-indexed' })),
+    pubs: (D.PUBS || []).map(x => ({ y: x.y, cko: x.cko, cen: x.cen, doi: x.doi, doiUrl: x.doiUrl, tr: (() => { const ol = x.lang || 'ko'; if (l === ol) return null; if (ol === 'ko') return (l === 'zh' || l === 'es') ? x[l] : null; return x[l] || null; })(), kci: x.kci === false ? '' : (l === 'zh' || l === 'ko' ? 'KCI 등재' : 'KCI-indexed') })),
     langs: D.LANGS.map(x => ({ name: pick(x.name, l), level: pick(x.level, l) })),
     certs: (D.CERTS[l] || D.CERTS.en).map(c => ({ name: c.name, issuer: c.issuer })),
     titleTag: { zh: '游宏斌 YU HUNG PIN — CV', ko: '유홍빈 YU HUNG PIN — CV', en: 'Yu Hung-Pin — CV', es: 'Yu Hung-Pin — CV' }[l],
