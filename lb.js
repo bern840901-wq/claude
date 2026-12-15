@@ -1574,7 +1574,11 @@ const TERMS = [
 "荷重元",
 "自動撒水設備",
 "水系消防設備",
-"回到"
+"回到",
+"中南美",
+"生態轉向",
+"兩波浪潮",
+"主題分析"
 ];
 // Multi-word names that must stay on one line, any language.
 const NAMES = [
@@ -1834,6 +1838,7 @@ function lbInfo(s, opts) {
       const a = tok[k - 1], b = tok[k];
       if (HANGUL.test(a) && HANGUL.test(b)) continue;          // keep-all / ko-KR already hold these
       if (LATIN.test(a) && LATIN.test(b)) continue;            // never a break opportunity
+      if (!HANGUL.test(a) && !HANGUL.test(b) && (HAN.test(a) || HAN.test(b))) continue;   // Chinese inside a mixed token (《中南美研究》（중남미연구）中…): the zh word list decides
       if (/[・·\/,，、;]/.test(a)) {
         const left = tok.slice(0, k - 1).split(/[・·\/,，、;]/).pop(), right = tok.slice(k).split(/[・·\/,，、;]/)[0];
         if (left.length >= 2 && right.length >= 2) continue;
